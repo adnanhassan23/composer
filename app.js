@@ -241,8 +241,7 @@ async function embedImages(html) {
 function showProgress({ step, ok, text, url }) {
   if (step === 'error' || ok === false) return finish(false, text);
   if (step === 'ready') return finish(true, text, url);
-  if (!STEPS.includes(step)) return;
-  showSteps(STEPS[STEPS.indexOf(step) + 1]);
+  if (STEPS.includes(step)) showSteps(STEPS[STEPS.indexOf(step) + 1]); // other steps only show it is still working
   arm(60000, 'No progress from Medium for a minute. Check that you are signed in to Medium.');
 }
 
