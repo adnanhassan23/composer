@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composer: write once, land on Medium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300;0,400;0,500;1,400&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5"/><path d="M12 21.5 28 13l-4.5 15-4-5.5-7.5-1Z"/><path d="m19.5 22.5 8.5-9.5"/></svg>
+      Composer
+    </a>
+    <div class="nav-right">
+      <button class="btn btn-green js-publish">Publish to Medium</button>
+    </div>
+  </div>
+</nav>
+
+<main class="workspace">
+  <div class="wrap grid">
+    <section class="card editor-card">
+      <textarea id="title" class="title-input" rows="1" placeholder="Title" maxlength="200"></textarea>
+      <div class="toolbar" id="toolbar" role="toolbar" aria-label="Formatting">
+        <button data-cmd="bold" title="Bold"><b>B</b></button>
+        <button data-cmd="italic" title="Italic"><i>I</i></button>
+        <button data-cmd="link" title="Link">Link</button>
+        <span class="sep"></span>
+        <button data-cmd="h2" title="Heading">H2</button>
+        <button data-cmd="h3" title="Subheading">H3</button>
+        <button data-cmd="quote" title="Quote">“ ”</button>
+        <button data-cmd="insertUnorderedList" title="Bulleted list">• List</button>
+        <span class="sep"></span>
+        <button data-cmd="image" title="Add an image (or paste / drop one)">Image</button>
+        <input type="file" id="imageFile" accept="image/*" hidden>
+      </div>
+      <article id="editor" class="prose" contenteditable="true" spellcheck="true" aria-label="Story"></article>
+      <footer class="editor-foot">
+        <span id="stats">0 words</span>
+        <span id="saved">Saved in this browser</span>
+      </footer>
+    </section>
+
+    <aside class="side">
+      <section class="card">
+        <h3 class="card-title">Story preview</h3>
+        <p class="hint">How your story appears on Medium's homepage and in inboxes. Leave blank to let Medium use your title and first paragraph. The first image in your story becomes the preview image.</p>
+        <div class="preview">
+          <div>
+            <p class="preview-meta"><span class="avatar"></span>You · <span id="readTime">1 min read</span></p>
+            <p class="preview-title" id="pvTitle"></p>
+            <p class="preview-sub" id="pvSub"></p>
+          </div>
+          <img id="pvImg" alt="" hidden>
+        </div>
+        <label class="field">
+          <span>Preview title <em id="ptCount">0/100</em></span>
+          <input id="previewTitle" maxlength="100" placeholder="Write a preview title">
+        </label>
+        <label class="field">
+          <span>Preview subtitle <em id="psCount">0/140</em></span>
+          <textarea id="previewSubtitle" maxlength="140" rows="3" placeholder="Write a preview subtitle…"></textarea>
+        </label>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">Topics</h3>
+        <p class="hint">Up to five topics, 25 characters each. Press Enter to add.</p>
+        <div class="chips" id="chips">
+          <input id="topicInput" maxlength="25" placeholder="Add a topic…" aria-label="Add a topic">
+        </div>
+      </section>
+
+      <section class="card">
+        <h3 class="card-title">Publish</h3>
+        <ol class="steps" id="steps">
+          <li data-step="sent"><b>1</b><span>Preparing your story</span></li>
+          <li data-step="opened"><b>2</b><span>New Medium story opened</span></li>
+          <li data-step="pasted"><b>3</b><span>Story saved as a draft</span></li>
+          <li data-step="ready"><b>4</b><span>Preview &amp; topics filled</span></li>
+        </ol>
+        <p class="result" id="result" hidden></p>
+        <button class="btn btn-green btn-block js-publish">Publish to Medium</button>
+        <p class="hint center">Nothing goes live until you review the story and press Publish on Medium.</p>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<template id="sample">
+  <div data-title="The Small-Business Guide to Winning Local Search in 2027"
+       data-preview-title="How Small Businesses Win Local Search in 2027"
+       data-preview-subtitle="A practical, no-fluff playbook: Business Profile, reviews, location pages and content that earns the click."
+       data-topics="Local SEO,Small Business,SEO,Marketing,Google Business Profile"></div>
+  <p>Most small businesses don't lose local search because their competitors are smarter. They lose because their competitors are <em>more complete</em>: a fuller Google Business Profile, a steadier stream of reviews, pages that answer the questions customers actually ask. The good news is that every one of those gaps can be closed in a few focused weeks.</p>
+  <p>This guide walks through the six levers that move local rankings, in the order I would work on them if I were starting today.</p>
+  <h2>1. Treat your Google Business Profile like a second homepage</h2>
+  <p>For many searches, your profile is the first, and sometimes the only, thing a customer sees. Fill in every field Google offers, not just the obvious ones.</p>
+  <ul>
+    <li><strong>Primary category:</strong> choose the most specific one that describes what you do, then add secondary categories for real services, not wishful ones.</li>
+    <li><strong>Services and products:</strong> list them with short, plain-language descriptions.</li>
+    <li><strong>Photos:</strong> add real photos of your team, your work and your location, and keep adding them every month.</li>
+    <li><strong>Q&amp;A and updates:</strong> answer the questions people ask before they call, in your own words.</li>
+  </ul>
+  <p>A complete profile tells Google exactly when to show you, and tells customers why to choose you.</p>
+  <h2>2. Make your name, address and phone number boringly consistent</h2>
+  <p>Search engines cross-check your business details across directories, map apps and social profiles. When "Suite 4" appears in one place and "#4" in another, or an old phone number lingers on a forgotten listing, confidence in your data drops.</p>
+  <p>Pick one exact format and use it everywhere: your website footer, your profile and the major directories in your industry. Then search for your old addresses and phone numbers and fix every stale listing you find.</p>
+  <h2>3. Build a review engine, not a review campaign</h2>
+  <p>One burst of reviews looks nice for a month. A steady flow of fresh, detailed reviews keeps working for years. The trick is to make asking part of your process:</p>
+  <ul>
+    <li>Ask at the moment of delight: right after a job is finished or a problem is solved.</li>
+    <li>Send a direct link, so leaving a review takes thirty seconds.</li>
+    <li>Reply to every review, good or bad, briefly and personally.</li>
+  </ul>
+  <blockquote>Your reply is written for the next customer, not the reviewer. A calm, specific answer to criticism often builds more trust than another five-star rating.</blockquote>
+  <p>Never buy reviews or reward people for positive ones. It breaks platform rules, and it is the fastest way to lose the trust you are trying to build.</p>
+  <h2>4. Give every service and area its own page</h2>
+  <p>One "Services" page that lists everything rarely ranks for anything. A dedicated page for each core service, and for each area you genuinely serve, gives search engines a clear match for each search and gives customers a clear answer.</p>
+  <p>Make each page earn its place: describe the service in that area, show local projects or photos, include prices or price ranges if you can, and answer the three questions you hear most often on the phone. If two pages would say the same thing with a different town name swapped in, merge them.</p>
+  <h2>5. Publish content that answers real questions</h2>
+  <p>Your best content ideas are already in your inbox. Every question a customer asks before buying ("How long does it take?", "Do I need a permit?", "What does it cost?") is a search someone else is typing right now.</p>
+  <p>Write one clear, honest answer per question. Use plain headings, add a photo or a short video when it helps, and link to the matching service page. Over time these pages build the depth that tells search engines you are the local expert.</p>
+  <h2>6. Measure what matters, then repeat</h2>
+  <p>Rankings move around, so judge progress by outcomes. Each month, look at:</p>
+  <ul>
+    <li>Calls, direction requests and website clicks from your Business Profile.</li>
+    <li>Which pages bring visitors from search, and which of those visitors get in touch.</li>
+    <li>How many new reviews you earned, and how quickly you replied.</li>
+  </ul>
+  <p>Double down on whatever produces calls and leads, then fix the weakest of the six levers next.</p>
+  <h2>The bottom line</h2>
+  <p>Local search rewards the business that is easiest to understand and easiest to trust. Complete your profile, keep your details consistent, earn reviews every week, build a page for every service you sell, and answer the questions your customers already ask. None of it is glamorous, and that is exactly why it works: most of your competitors will never finish the list.</p>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
