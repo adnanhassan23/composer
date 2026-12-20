@@ -204,17 +204,38 @@ $('#topicInput').addEventListener('keydown', (e) => {
 /* ---------- Publish ---------- */
 document.querySelectorAll('.js-publish').forEach((b) => b.addEventListener('click', publish));
 
-function publish() {
+async function publish() {
   const job = draft();
   if (!job.title || !editor.innerText.trim()) return toast('Add a title and some content first.');
   if (!connected) return toast('Publishing is not available right now. Reload the page and try again.');
-  if (editor.querySelector('img:not([src^="data:"])')) toast('Images pasted as web links are skipped. Upload them with the Image button.');
   setBusy(true);
   showSteps('sent');
   $('#result').hidden = true;
   $('#steps').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  job.body = await embedImages(editor.innerHTML.trim());
   arm(8000, 'Publishing did not start. Reload the page and try again.');
   send({ type: 'create', job });
+}
+
+// Medium only takes images as files, so images linked from the web are downloaded and embedded.
+// A site that does not allow downloads from other pages blocks this: that image is left out.
+async function embedImages(html) {
+  const box = document.createElement('div');
+  box.innerHTML = html;
+  const linked = [...box.querySelectorAll('img')].filter((img) => !img.getAttribute('src')?.startsWith('data:'));
+  let failed = 0;
+  await Promise.all(linked.map(async (img) => {
+    try {
+      const res = await fetch(img.src);
+      if (!res.ok) throw new Error(res.status);
+      img.src = await toDataUrl(await res.blob());
+    } catch {
+      img.remove();
+      failed++;
+    }
+  }));
+  if (failed) toast(`${failed} image${failed > 1 ? 's' : ''} could not be downloaded and will be left out. Add ${failed > 1 ? 'them' : 'it'} with the Image button.`);
+  return box.innerHTML.trim();
 }
 
 function showProgress({ step, ok, text, url }) {
